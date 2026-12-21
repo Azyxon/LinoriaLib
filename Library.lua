@@ -1445,6 +1445,10 @@ do
         end
 
         function KeyPicker:DoClick()
+            if (KeyPicker.ValueCheck and not KeyPicker.ValueCheck.Value) then
+                return;
+            end
+
             if ParentObj.Type == 'Toggle' and KeyPicker.SyncToggleState then
                 ParentObj:SetValue(not ParentObj.Value)
             end
