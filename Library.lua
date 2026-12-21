@@ -1253,6 +1253,7 @@ do
             Callback = Info.Callback or function(Value) end;
             ChangedCallback = Info.ChangedCallback or function(New) end;
             ValueCheck = Info.ValueCheck or false;
+            ToggleCheck = Info.ToggleCheck or false;
             SyncToggleState = Info.SyncToggleState or false;
         };
 
@@ -1445,6 +1446,10 @@ do
         end
 
         function KeyPicker:DoClick()
+            if ((KeyPicker.ValueCheck and KeyPicker.ToggleCheck) and not KeyPicker.ValueCheck.Value) then
+                return;
+            end
+
             if ParentObj.Type == 'Toggle' and KeyPicker.SyncToggleState then
                 ParentObj:SetValue(not ParentObj.Value)
             end
