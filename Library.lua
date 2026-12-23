@@ -666,10 +666,8 @@ do
     function Funcs:AddColorPicker(Idx, Info)
         local ToggleLabel = self.TextLabel;
 
-        assert(Info.Default, 'AddColorPicker: Missing default value.');
-
         local ColorPicker = {
-            Value = (Info.Default or );
+            Value = (Info.Default or Library.Black);
             Transparency = Info.Transparency or 0;
             Type = 'ColorPicker';
             Title = type(Info.Title) == 'string' and Info.Title or 'Color picker',
@@ -2131,27 +2129,11 @@ do
             Info.Text = Idx
         end
 
-        if not (Info.Default) then
-            Info.Default = 0
-        end 
-
-        if not (Info.Min) then
-            Info.Min = 0
-        end
-
-        if not (Info.Max) then
-            Info.Max = (Info.Default * 2)
-        end
-
-        if not (Info.Rounding) then
-            Info.Rounding = 0
-        end
-
         local Slider = {
-            Value = Info.Default;
-            Min = Info.Min;
-            Max = Info.Max;
-            Rounding = Info.Rounding;
+            Value = Info.Default or 0;
+            Min = Info.Min or 0;
+            Max = Info.Max or ((Info.Default and Info.Default * 2) or 100);
+            Rounding = Info.Rounding or 0;
             MaxSize = 232;
             Type = 'Slider';
             Callback = Info.Callback or function(Value) end;
