@@ -664,6 +664,8 @@ do
     local Funcs = {};
 
     function Funcs:AddColorPicker(Idx, Info)
+        Info = Info or {}
+
         local ToggleLabel = self.TextLabel;
 
         local ColorPicker = {
@@ -1237,6 +1239,8 @@ do
     end;
 
     function Funcs:AddKeyPicker(Idx, Info)
+        Info = Info or {}
+
         local ParentObj = self;
         local ToggleLabel = self.TextLabel;
         local Container = self.Container;
@@ -1830,6 +1834,8 @@ do
     end
 
     function Funcs:AddInput(Idx, Info)
+        Info = Info or {}
+
         if not (Info.Text) then
             Info.Text = Idx
         end
@@ -1986,6 +1992,8 @@ do
     end;
 
     function Funcs:AddToggle(Idx, Info)
+        Info = Info or {}
+
         if not (Info.Text) then
             Info.Text = Idx
         end
@@ -2125,6 +2133,8 @@ do
     end;
 
     function Funcs:AddSlider(Idx, Info)
+        Info = Info or {}
+
         if not (Info.Text) then
             Info.Text = Idx
         end
@@ -2295,6 +2305,8 @@ do
     end;
 
     function Funcs:AddDropdown(Idx, Info)
+        Info = Info or {}
+
         if Info.SpecialType == 'Player' then
             Info.Values = GetPlayersString();
             Info.AllowNull = true;
