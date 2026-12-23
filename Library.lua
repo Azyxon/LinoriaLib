@@ -669,7 +669,7 @@ do
         assert(Info.Default, 'AddColorPicker: Missing default value.');
 
         local ColorPicker = {
-            Value = Info.Default;
+            Value = (Info.Default or );
             Transparency = Info.Transparency or 0;
             Type = 'ColorPicker';
             Title = type(Info.Title) == 'string' and Info.Title or 'Color picker',
@@ -1243,6 +1243,10 @@ do
         local ToggleLabel = self.TextLabel;
         local Container = self.Container;
 
+        if not (Info.Text) then
+            Info.Text = Idx
+        end 
+
         assert(Info.Default, 'AddKeyPicker: Missing default value.');
 
         local KeyPicker = {
@@ -1287,7 +1291,7 @@ do
         local DisplayLabel = Library:CreateLabel({
             Size = UDim2.new(1, 0, 1, 0);
             TextSize = 13;
-            Text = Info.Default;
+            Text = KeyPicker.Value;
             TextWrapped = true;
             ZIndex = 8;
             Parent = PickInner;
@@ -1828,7 +1832,9 @@ do
     end
 
     function Funcs:AddInput(Idx, Info)
-        assert(Info.Text, 'AddInput: Missing `Text` string.')
+        if not (Info.Text) then
+            Info.Text = Idx
+        end
 
         local Textbox = {
             Value = Info.Default or '';
@@ -1982,7 +1988,9 @@ do
     end;
 
     function Funcs:AddToggle(Idx, Info)
-        assert(Info.Text, 'AddInput: Missing `Text` string.')
+        if not (Info.Text) then
+            Info.Text = Idx
+        end
 
         local Toggle = {
             Value = Info.Default or false;
@@ -2119,11 +2127,25 @@ do
     end;
 
     function Funcs:AddSlider(Idx, Info)
-        assert(Info.Default, 'AddSlider: Missing default value.');
-        -- assert(Info.Text, 'AddSlider: Missing slider text.');
-        assert(Info.Min, 'AddSlider: Missing minimum value.');
-        assert(Info.Max, 'AddSlider: Missing maximum value.');
-        assert(Info.Rounding, 'AddSlider: Missing rounding value.');
+        if not (Info.Text) then
+            Info.Text = Idx
+        end
+
+        if not (Info.Default) then
+            Info.Default = 0
+        end 
+
+        if not (Info.Min) then
+            Info.Min = 0
+        end
+
+        if not (Info.Max) then
+            Info.Max = (Info.Default * 2)
+        end
+
+        if not (Info.Rounding) then
+            Info.Rounding = 0
+        end
 
         local Slider = {
             Value = Info.Default;
